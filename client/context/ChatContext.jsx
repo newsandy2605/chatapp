@@ -2,6 +2,7 @@ import { useContext, useEffect } from "react";
 import { useState } from "react";
 import { createContext } from "react";
 import { AuthContext } from "./AuthContext";
+import toast from "react-hot-toast";
 
 export const ChatContext = createContext();
 
@@ -19,7 +20,7 @@ export const ChatProvider = ({children}) => {
     const getUsers = async () => {
         try {
             
-            await axios.get("/api/messages/users");
+            const { data } = await axios.get("/api/messages/users")
             if(data.success){
                 setUsers(data.users)
                 setUnseenMessages(data.unseenMessages)
@@ -38,7 +39,8 @@ export const ChatProvider = ({children}) => {
 
         try {
 
-            const {data} = await axios.get(`/api/messages/${userId}`)
+            // const {data} = await axios.get(`/api/messages/${userId}`)
+            const { data } = await axios.get(`/api/messages/${selectedUser._id}`);
             if(data.success){
 
                 setMessages(data.messages)
@@ -54,7 +56,7 @@ export const ChatProvider = ({children}) => {
 
     // function to send messages to selected user
 
-    const sendMessages = async (messageData) => {
+    const sendMessage = async (messageData) => {
 
         try {
 
@@ -85,7 +87,7 @@ export const ChatProvider = ({children}) => {
         socket.on("newMessage", (newMessage) => {
             if(selectedUser && newMessage.senderId === selectedUser._id){
                 newMessage.seen = true;
-                setMessages((prevMessages) => [...orevMessages, newMessage]);
+                setMessages((prevMessages) => [...prevMessages, newMessage]);
                 axios.put(`/api/messages/mark/${newMessage._id}`)
             }
             else{
@@ -122,7 +124,7 @@ export const ChatProvider = ({children}) => {
         selectedUser,
         getUsers,
         getMessages, 
-        sendMessages,
+        sendMessage,
         setSelectedUser,
         unseenMessages,
         setUnseenMessages

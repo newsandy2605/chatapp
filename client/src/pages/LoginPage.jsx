@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import assets from '../assets/assets'
 import { useContext } from 'react'
-import { AuthContext } from '../../context/AuthContext'
+import { AuthContext } from '../../context/AuthContext.jsx'
 
 const LoginPage = () => {
 
@@ -57,7 +57,7 @@ const LoginPage = () => {
         {!isDataSubmitted && (
           <>
           <input onChange={(e) => setEmail(e.target.value)} value={email}
-          type="email" placeholder='Email Addredd' required className='p-2 
+          type="email" placeholder='Email Address' required className='p-2 
           border border-gray-500 rounded-md focus:outline-none focus:ring-2 
           focus:ring-indigo-500'/>
           <input onChange={(e) => setPassword(e.target.value)} value={password}

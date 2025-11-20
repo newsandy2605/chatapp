@@ -5,7 +5,7 @@ import User from "../models/User.js";
 import bcrypt from "bcryptjs";
 import cloudinary from "../lib/cloudinary.js";
 
-export const signup = async () => {
+export const signup = async (req, res) => {
     const {fullName, email, password, bio} = req.body;
 
     try {
@@ -84,7 +84,7 @@ export const updateProfile = async(req, res) => {
         let updatedUser;
 
         if( !profilePic){
-            await User.findByIdAndUpdate(userId, {bio, fullName},
+            updatedUser = await User.findByIdAndUpdate(userId, {bio, fullName},
                 {new: true}
             )
         }

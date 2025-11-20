@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 import { useEffect } from "react";
 import {io} from "socket.io-client";
 
-const backendUrl = import.meta.env.Vite_BACKEND_URL;
+const backendUrl = import.meta.env.VITE_BACKEND_URL;
 axios.defaults.baseURL = backendUrl;
 
 export const AuthContext = createContext();
@@ -39,7 +39,7 @@ export const AuthProvider = ({children}) => {
 
     const login = async (state, credentials) => {
         try {
-            const {data} = await axios.post('/api/auth/${state}', credentials);
+            const { data } = await axios.post(`/api/auth/${state}`, credentials);
             if(data.success){
                 setAuthUser(data.userData);
                 connectSocket(data.userData);
@@ -135,3 +135,7 @@ export const AuthProvider = ({children}) => {
     )
 
 }
+
+
+
+

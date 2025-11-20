@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react'
 import assets from '../assets/assets'
 import { useNavigate } from 'react-router-dom'
 import { useContext } from 'react'
-import { AuthContext } from '../../context/AuthContext'
-import { ChatContext } from '../../context/ChatContext'
+import { AuthContext } from '../../context/AuthContext.jsx'
+import { ChatContext } from '../../context/ChatContext.jsx'
 
 const Sidebar = () => {
 
@@ -17,7 +17,7 @@ const Sidebar = () => {
 
     const navigate = useNavigate();
 
-    const filteredUsers = input = input ? users.filter((user) => user.fullName.toLowerCase().includes(input.toLowerCase())) : users;
+    const filteredUsers = input ? users.filter((user) => user.fullName.toLowerCase().includes(input.toLowerCase())) : users;
 
     useEffect(() => {
 
@@ -26,7 +26,7 @@ const Sidebar = () => {
     }, [onlineUsers])
 
   return (
-    <div className={`bg-[#818582]/10 h-full p-5 rounded-r-x1 overflow-y-scroll text-white ${selectedUser ? "max-md: hidden" : '' } `}>
+    <div className={`bg-[#818582]/10 h-full p-5 rounded-r-xl overflow-y-scroll text-white ${selectedUser ? "max-md:hidden" : '' } `}>
         <div className='pb-5'>
 
             <div className='flex justify-between items-center'>
@@ -35,7 +35,7 @@ const Sidebar = () => {
                 <div className= "relative py-2 group">
 
                     <img src= {assets.menu_icon} alt="Menu" className='max-h-5 cursor-pointer' />
-                    <div className='aboslute top-full right-0 z-20 w-32 p-5 rounded-md bg-[#282142] border border-gray-600 text-gray-100 hidden group-hover: block '>
+                    <div className='absolute top-full right-0 z-20 w-32 p-5 rounded-md bg-[#282142] border border-gray-600 text-gray-100 hidden group-hover:block '>
                         <p onClick={() => navigate('/profile')} className='cursor-pointer text-sm' > Edit Profile</p>
                         <hr className="my-2 border-t border-gray-500" />
                         <p onClick={() => logout()} className='cursor-pointer text-sm' >Logout</p>
